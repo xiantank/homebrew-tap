@@ -1,14 +1,13 @@
-# Homebrew Cask — 放到你的 tap repo 的 Casks/strata.rb
-# version / sha256 由 scripts/make-zip.sh（或 release.sh）產生後填入。
-# zip 放在「公開的 tap repo」的 Releases（因程式碼 repo 為私有）。
 cask "strata" do
   version "0.0.1"
-  sha256 "PUT_SHA256_FROM_make-zip.sh_HERE"
+  sha256 "478279eea3b9fb45c9a59507ba91f9ddc0ea43bed2c7f32536f84843880653ac"
 
   url "https://github.com/xiantank/homebrew-tap/releases/download/v#{version}/Strata-#{version}.zip"
   name "Strata"
-  desc "Native macOS database client (SQLite / PostgreSQL / MySQL)"
+  desc "Database client for SQLite, PostgreSQL and MySQL"
   homepage "https://github.com/xiantank/homebrew-tap"
+
+  depends_on macos: ">= :ventura"
 
   app "Strata.app"
 
@@ -19,7 +18,5 @@ cask "strata" do
                    sudo: false
   end
 
-  zap trash: [
-    "~/Library/Application Support/Strata",
-  ]
+  zap trash: "~/Library/Application Support/Strata"
 end
