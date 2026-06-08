@@ -7,7 +7,7 @@ cask "strata" do
   desc "Database client for SQLite, PostgreSQL and MySQL"
   homepage "https://github.com/xiantank/homebrew-tap"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Strata.app"
 
